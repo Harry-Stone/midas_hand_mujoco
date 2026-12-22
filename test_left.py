@@ -2,18 +2,35 @@
 import numpy as np
 import mujoco
 from yourdfpy import URDF
-from build_left import ASSETS, LEFT, MODELS, TRI
+from build_left import LEFT, MODELS
 
 S = np.diag([-1., 1., 1.])
 H = np.diag([-1., 1., 1., 1.])
 
 
 def test_meshes():
-    for src in (ASSETS / "meshes").glob("*.stl"):
-        f = np.fromfile(src, TRI, offset=84)
-        g = np.fromfile(LEFT / src.name, TRI, offset=84)
-        assert np.array_equal(f["v"] @ S, g["v"][:, [0, 2, 1]])
-        assert np.array_equal(f["normal"] @ S, g["normal"])
+    import xml.etree.ElementTree as ET
+    import trimesh
+    for path in LEFT.glob("*.stl"):
+        mesh = trimesh.load_mesh(path, process=False)
+        assert np.isfinite(mesh.vertices).all()
+        assert 0.005 < mesh.extents.max() < .25
+    assert len(list(LEFT.glob("*.stl"))) == 12
+    urdf = ET.parse(MODELS / "midas_left_hand.urdf")
+    mjcf = ET.parse(MODELS / "midas_left_hand.xml")
+    for origin in urdf.findall(".//visual/origin"):
+        assert origin.get("xyz") == "0 0 0"
+    for geom in mjcf.iter("geom"):
+        if geom.get("mesh"):
+            assert geom.get("pos") == "0 0 0"
+    # The new tab and the heads of its two M2 fasteners must appear on
+    # the four-hole face of Motor 3 in the palm visual.
+    v = trimesh.load_mesh(LEFT / "Palm_URDF.stl", process=False).vertices * 1000
+    a = np.deg2rad(15)
+    c, s = np.cos(a), np.sin(a)
+    p = (v - [29.4473, 36.404, -10.5]) @ np.array([[-c,0,-s],[s,0,-c],[0,-1,0]])
+    for z in [-8.25, -2.75]:
+        assert (np.linalg.norm(p - [-15.7,-22.5,z], axis=1) < 2).sum() > 10
 
 
 def test_urdf():

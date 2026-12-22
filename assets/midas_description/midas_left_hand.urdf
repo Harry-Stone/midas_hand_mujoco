@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="midas_left_hand">
+  <!-- Fixed-base horns-out CAD. Angles use logical joint coordinates. -->
   <link name="index_dip_link">
     <inertial>
       <mass value="0.0114567" />
@@ -7,7 +8,7 @@
       <inertia ixx="2.03595e-06" ixy="8.89059e-08" ixz="-7.028e-11" iyy="6.08148e-07" iyz="-1.25405e-09" izz="2.06249e-06" />
     </inertial>
     <visual>
-      <origin xyz="-1.37822e-09 -0.033 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP.stl" scale="1 1 1" />
       </geometry>
@@ -23,7 +24,7 @@
       <inertia ixx="2.03595e-06" ixy="8.89059e-08" ixz="-7.028e-11" iyy="6.08148e-07" iyz="-1.25405e-09" izz="2.06249e-06" />
     </inertial>
     <visual>
-      <origin xyz="-1.37822e-09 -0.033 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP.stl" scale="1 1 1" />
       </geometry>
@@ -39,7 +40,7 @@
       <inertia ixx="2.03595e-06" ixy="8.89059e-08" ixz="-7.028e-11" iyy="6.08148e-07" iyz="-1.25405e-09" izz="2.06249e-06" />
     </inertial>
     <visual>
-      <origin xyz="-1.37822e-09 -0.033 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP.stl" scale="1 1 1" />
       </geometry>
@@ -55,7 +56,7 @@
       <inertia ixx="1.85154e-07" ixy="-3.61565e-09" ixz="1.81565e-09" iyy="4.94859e-08" iyz="6.8775e-08" izz="1.55131e-07" />
     </inertial>
     <visual>
-      <origin xyz="0.0267056 -0.0912302 -0.00791515" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP_Linkage.stl" scale="1 1 1" />
       </geometry>
@@ -71,7 +72,7 @@
       <inertia ixx="1.85154e-07" ixy="-3.61565e-09" ixz="1.81565e-09" iyy="4.94859e-08" iyz="6.8775e-08" izz="1.55131e-07" />
     </inertial>
     <visual>
-      <origin xyz="0.0267056 -0.0912302 -0.00791515" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP_Linkage.stl" scale="1 1 1" />
       </geometry>
@@ -87,7 +88,7 @@
       <inertia ixx="1.85154e-07" ixy="-3.61565e-09" ixz="1.81565e-09" iyy="4.94859e-08" iyz="6.8775e-08" izz="1.55131e-07" />
     </inertial>
     <visual>
-      <origin xyz="0.0267056 -0.0912302 -0.00791515" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_DIP_Linkage.stl" scale="1 1 1" />
       </geometry>
@@ -103,7 +104,7 @@
       <inertia ixx="3.15147e-06" ixy="-8.95406e-08" ixz="-2.96071e-08" iyy="1.55904e-06" iyz="-8.16764e-08" izz="3.41992e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0429682 -0.0441386 -0.003" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Pitch.stl" scale="1 1 1" />
       </geometry>
@@ -119,7 +120,7 @@
       <inertia ixx="3.15147e-06" ixy="-8.95406e-08" ixz="-2.96071e-08" iyy="1.55904e-06" iyz="-8.16764e-08" izz="3.41992e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0429682 -0.0441386 -0.003" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Pitch.stl" scale="1 1 1" />
       </geometry>
@@ -135,7 +136,7 @@
       <inertia ixx="3.15147e-06" ixy="-8.95406e-08" ixz="-2.96071e-08" iyy="1.55904e-06" iyz="-8.16764e-08" izz="3.41992e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0429682 -0.0441386 -0.003" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Pitch.stl" scale="1 1 1" />
       </geometry>
@@ -151,7 +152,7 @@
       <inertia ixx="4.03009e-06" ixy="1.46799e-08" ixz="-6.78573e-08" iyy="3.26611e-06" iyz="2.59031e-07" izz="2.45075e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0306 -0.0203 -0.006" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Yaw.stl" scale="1 1 1" />
       </geometry>
@@ -167,7 +168,7 @@
       <inertia ixx="4.03009e-06" ixy="1.46799e-08" ixz="-6.78573e-08" iyy="3.26611e-06" iyz="2.59031e-07" izz="2.45075e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0306 -0.0203 -0.006" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Yaw.stl" scale="1 1 1" />
       </geometry>
@@ -183,7 +184,7 @@
       <inertia ixx="4.03009e-06" ixy="1.46799e-08" ixz="-6.78573e-08" iyy="3.26611e-06" iyz="2.59031e-07" izz="2.45075e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0306 -0.0203 -0.006" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_MCP_Yaw.stl" scale="1 1 1" />
       </geometry>
@@ -199,7 +200,7 @@
       <inertia ixx="7.71892e-07" ixy="-1.04945e-07" ixz="3.43546e-08" iyy="7.98942e-07" iyz="3.40336e-08" izz="1.24735e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0420208 -0.0796259 -0.00293659" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_PIP.stl" scale="1 1 1" />
       </geometry>
@@ -215,7 +216,7 @@
       <inertia ixx="7.71892e-07" ixy="-1.04945e-07" ixz="3.43546e-08" iyy="7.98942e-07" iyz="3.40336e-08" izz="1.24735e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0420208 -0.0796259 -0.00293659" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_PIP.stl" scale="1 1 1" />
       </geometry>
@@ -231,7 +232,7 @@
       <inertia ixx="7.71892e-07" ixy="-1.04945e-07" ixz="3.43546e-08" iyy="7.98942e-07" iyz="3.40336e-08" izz="1.24735e-06" />
     </inertial>
     <visual>
-      <origin xyz="0.0420208 -0.0796259 -0.00293659" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Finger_PIP.stl" scale="1 1 1" />
       </geometry>
@@ -247,7 +248,7 @@
       <inertia ixx="0.000200211" ixy="-2.35003e-06" ixz="-1.91386e-06" iyy="0.000209298" iyz="1.1821e-06" izz="0.000278645" />
     </inertial>
     <visual>
-      <origin xyz="-0.0121498 0.0740889 -0.0141495" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Palm_URDF.stl" scale="1 1 1" />
       </geometry>
@@ -264,7 +265,7 @@
       <inertia ixx="1.49172e-06" ixy="1.05834e-07" ixz="-2.49017e-08" iyy="1.14901e-06" iyz="4.64569e-08" izz="1.17959e-06" />
     </inertial>
     <visual>
-      <origin xyz="0 0.003 -1.65327e-19" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Thumb_CMC_Base_URDF.stl" scale="1 1 1" />
       </geometry>
@@ -280,7 +281,7 @@
       <inertia ixx="5.84548e-06" ixy="-3.65068e-06" ixz="1.02616e-07" iyy="9.61373e-06" iyz="1.71331e-08" izz="1.29499e-05" />
     </inertial>
     <visual>
-      <origin xyz="-0.00373482 0.00298844 0.012464" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Thumb_CMC_Side_URDF.stl" scale="1 1 1" />
       </geometry>
@@ -296,7 +297,7 @@
       <inertia ixx="2.30105e-06" ixy="-3.83996e-07" ixz="-6.60299e-08" iyy="1.57335e-06" iyz="3.57473e-07" izz="2.09634e-06" />
     </inertial>
     <visual>
-      <origin xyz="-0.0563414 -0.0443621 0.0423934" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Thumb_DIP_URDF.stl" scale="1 1 1" />
       </geometry>
@@ -312,7 +313,7 @@
       <inertia ixx="2.79847e-06" ixy="-4.31731e-07" ixz="-5.72294e-08" iyy="1.54917e-06" iyz="3.89179e-07" izz="2.61115e-06" />
     </inertial>
     <visual>
-      <origin xyz="-0.0464064 -0.0114744 0.0334521" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="../meshes_left/Thumb_MCP_URDF.stl" scale="1 1 1" />
       </geometry>

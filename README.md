@@ -37,9 +37,20 @@ The left model reflects X in both the root frame and every local frame.
 Joint names, coordinate signs, limits and actuator order match the original.
 Use separate namespaces when loading two hands. With S = diag(-1, 1, 1),
 translations use S, revolute axes use −S, and rotations and inertia tensors
-use S R S and S I S. Mesh winding is reversed. The inertias and visuals
-approximate a mirrored right hand, including its electronics. The revised
-palm cable routing and the real board mass distribution are omitted.
+use S R S and S I S. The fixed-base horns-out visuals come from
+[the matching CAD](https://github.com/Harry-Stone/midas_hand_cad/tree/horns-out-fixed-thumb).
+They include the real actuator orientations, thumb mounting tab, screws
+and wrist hardware. The display meshes are decimated in each link frame.
+Masses, reflected inertias and simple contact shapes remain estimates.
+The nominal mirrored thumb flexion axes differ from the STEP shaft lines
+by 0.13 mm. The CAD motion check accounts for that difference.
+
+**Do not drive to the nominal endpoints on hardware.** The CAD sweep found
+thumb bracket contact with the palm near 2.06 rad of roll, plus interference
+in some thumb, finger spread and fist poses. Check the
+[mechanical results](https://github.com/Harry-Stone/midas_hand_cad/blob/horns-out-fixed-thumb/README.md#motion-check)
+and verify a smaller working range on your assembly. The left API converts
+the eight rotated and five retained motor directions at the hardware boundary.
 
 The URDF retains the original fixed root and 19 revolute joints. Its
 tree cannot enforce the three finger linkage loops. Use MJCF for those
@@ -58,7 +69,16 @@ python3 -m venv .venv
 .venv/bin/python test_left.py
 ```
 
-The test checks every triangle, link transforms at four configurations,
+The default build reuses the committed meshes. To regenerate them, pull
+LFS in the matching sibling CAD checkout, then run the following here.
+
+```bash
+.venv/bin/python -m pip install -r ../midas_hand_cad/requirements.txt
+.venv/bin/python build_left.py --cad ../midas_hand_cad
+.venv/bin/python test_left.py
+```
+
+The test checks visual extents and screw locations, four URDF poses,
 inertial data, and mirrored body and linkage-site positions during 1,000
 headless steps. These scripts run directly without ROS. For a colcon
 workspace, expose the virtual environment after sourcing ROS and the overlay.

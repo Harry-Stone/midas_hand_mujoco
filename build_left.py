@@ -2,23 +2,10 @@
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-import numpy as np
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 MODELS = ASSETS / "midas_description"
 LEFT = ASSETS / "meshes_left"
-TRI = np.dtype([("normal", "<f4", 3), ("v", "<f4", (3, 3)), ("attr", "<u2")])
-
-
-def reflect_stl(path):
-    data = bytearray(path.read_bytes())
-    count = int.from_bytes(data[80:84], "little")
-    assert len(data) == 84 + 50 * count
-    faces = np.frombuffer(data, TRI, offset=84)
-    faces["normal"][:, 0] *= -1
-    faces["v"][:, :, 0] *= -1
-    faces["v"][:, [1, 2]] = faces["v"][:, [2, 1]]
-    (LEFT / path.name).write_bytes(data)
 
 
 def flip(node, key, indices):
@@ -44,6 +31,9 @@ def build():
             flip(inertia, key, [0])
     for mesh in urdf.iter("mesh"):
         mesh.set("filename", "../meshes_left/" + Path(mesh.get("filename")).name)
+    for origin in urdf.findall(".//visual/origin"):
+        origin.set("xyz", "0 0 0")
+    urdf.getroot().insert(0, ET.Comment(" Fixed-base horns-out CAD. Angles use logical joint coordinates. "))
     ET.indent(urdf, space="  ")
     urdf.write(MODELS / "midas_left_hand.urdf", encoding="utf-8", xml_declaration=True)
 
@@ -58,11 +48,24 @@ def build():
         flip(node, "quat", [2, 3])
         flip(node, "axis", [1, 2])
         flip(node, "fullinertia", [3, 4])
+    for geom in mjcf.iter("geom"):
+        if geom.get("mesh"):
+            geom.set("pos", "0 0 0")
+    mjcf.getroot().insert(0, ET.Comment(" Fixed-base horns-out CAD. Contact proxies retain the original dimensions. "))
     ET.indent(mjcf, space="  ")
     mjcf.write(MODELS / "midas_left_hand.xml", encoding="utf-8", xml_declaration=True)
-    for path in (ASSETS / "meshes").glob("*.stl"):
-        reflect_stl(path)
+
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cad", type=Path, help="Also regenerate visuals from the matching CAD checkout")
+    args = parser.parse_args()
     build()
+    if args.cad:
+        sys.path.insert(0, str(args.cad.resolve()))
+        from cad_meshes import load_world, visuals
+        visuals(load_world(args.cad / "MIDAS_Left.step"), MODELS / "midas_left_hand.xml", LEFT)
