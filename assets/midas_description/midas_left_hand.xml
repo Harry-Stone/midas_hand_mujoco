@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="midas_left_hand">
-  <!-- Fixed-base horns-out CAD. Contact proxies retain the original dimensions. -->
+  <!-- Horns-out CAD with four end and two side screws on Motor 3. Contact proxies retain the original dimensions. -->
   <compiler angle="radian" />
   <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
   <visual>

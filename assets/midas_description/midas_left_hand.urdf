@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="midas_left_hand">
-  <!-- Fixed-base horns-out CAD. Angles use logical joint coordinates. -->
+  <!-- Horns-out CAD with four end and two side screws on Motor 3. Angles use logical joint coordinates. -->
   <link name="index_dip_link">
     <inertial>
       <mass value="0.0114567" />

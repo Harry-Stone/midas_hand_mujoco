@@ -39,8 +39,9 @@ Use separate namespaces when loading two hands. With S = diag(-1, 1, 1),
 translations use S, revolute axes use −S, and rotations and inertia tensors
 use S R S and S I S. The fixed-base horns-out visuals come from
 [the matching CAD](https://github.com/Harry-Stone/midas_hand_cad/tree/horns-out-fixed-thumb).
-They include the real actuator orientations, separate thumb clamp, screws
-and wrist hardware. The display meshes are decimated in each link frame.
+They show the actual motor orientations and wrist hardware. The six-screw
+Motor 3 mount uses the first cable-fix palm plate with four end screws and
+two side screws. There is no clamp. The display meshes are decimated in each link frame.
 Masses, reflected inertias and simple contact shapes remain estimates.
 Motor 3 retains the wrist-facing horn and the left encoder sign of −1.
 The nominal mirrored thumb flexion axes differ from the STEP shaft lines
@@ -79,7 +80,7 @@ LFS in the matching sibling CAD checkout, then run the following here.
 .venv/bin/python test_left.py
 ```
 
-The test checks visual extents and screw locations, four URDF poses,
+The test checks the six screw locations, clamp removal, four URDF poses,
 inertial data, and mirrored body and linkage-site positions during 1,000
 headless steps. These scripts run directly without ROS. For a colcon
 workspace, expose the virtual environment after sourcing ROS and the overlay.

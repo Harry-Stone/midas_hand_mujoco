@@ -23,18 +23,19 @@ def test_meshes():
     for geom in mjcf.iter("geom"):
         if geom.get("mesh"):
             assert geom.get("pos") == "0 0 0"
-    # The angle clamp and the heads of its two side screws must appear on
-    # the four-hole face of Motor 3 in the palm visual.
+    # Inspect the end and side screw heads in Motor 3 coordinates (mm).
     v = trimesh.load_mesh(LEFT / "Palm_URDF.stl", process=False).vertices * 1000
     a = np.deg2rad(15)
     c, s = np.cos(a), np.sin(a)
     p = (v - [29.4473, 36.404, -10.5]) @ np.array([[-c,0,-s],[s,0,-c],[0,-1,0]])
-    # Check both edges of the flange seat and reject the old square tab.
-    for point in [[-3.5, -27.5, -11], [-9, -27.5, -11.25]]:
-        assert np.min(np.linalg.norm(p - point, axis=1)) < .1
-    assert np.min(np.linalg.norm(p - [-13.7, -29.5, -11], axis=1)) > .5
-    for z in [-8.25, -2.75]:
-        assert (np.linalg.norm(p - [-15.7,-22.5,z], axis=1) < 2).sum() > 10
+    heads = [[15.5, y, -2.75] for y in (-13, -22.5)]
+    heads += [[x, -31.5, z] for x in (-6.5, 6.5) for z in (-2.75, -8.25)]
+    for point in heads:
+        assert (np.linalg.norm(p - point, axis=1) < 2).sum() > 10
+    # The opposite side must be clear of the old tab, clamp and screws.
+    assert not np.any((p[:, 0] < -9.7) & (p[:, 0] > -16) &
+                      (p[:, 1] > -25.4) & (p[:, 1] < -20.1) &
+                      (p[:, 2] > -10.9) & (p[:, 2] < -.1))
 
 
 def test_urdf():

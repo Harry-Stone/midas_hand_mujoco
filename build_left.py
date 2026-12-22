@@ -33,7 +33,7 @@ def build():
         mesh.set("filename", "../meshes_left/" + Path(mesh.get("filename")).name)
     for origin in urdf.findall(".//visual/origin"):
         origin.set("xyz", "0 0 0")
-    urdf.getroot().insert(0, ET.Comment(" Fixed-base horns-out CAD. Angles use logical joint coordinates. "))
+    urdf.getroot().insert(0, ET.Comment(" Horns-out CAD with four end and two side screws on Motor 3. Angles use logical joint coordinates. "))
     ET.indent(urdf, space="  ")
     urdf.write(MODELS / "midas_left_hand.urdf", encoding="utf-8", xml_declaration=True)
 
@@ -51,7 +51,7 @@ def build():
     for geom in mjcf.iter("geom"):
         if geom.get("mesh"):
             geom.set("pos", "0 0 0")
-    mjcf.getroot().insert(0, ET.Comment(" Fixed-base horns-out CAD. Contact proxies retain the original dimensions. "))
+    mjcf.getroot().insert(0, ET.Comment(" Horns-out CAD with four end and two side screws on Motor 3. Contact proxies retain the original dimensions. "))
     ET.indent(mjcf, space="  ")
     mjcf.write(MODELS / "midas_left_hand.xml", encoding="utf-8", xml_declaration=True)
 
