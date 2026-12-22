@@ -23,12 +23,16 @@ def test_meshes():
     for geom in mjcf.iter("geom"):
         if geom.get("mesh"):
             assert geom.get("pos") == "0 0 0"
-    # The new tab and the heads of its two M2 fasteners must appear on
+    # The angle clamp and the heads of its two side screws must appear on
     # the four-hole face of Motor 3 in the palm visual.
     v = trimesh.load_mesh(LEFT / "Palm_URDF.stl", process=False).vertices * 1000
     a = np.deg2rad(15)
     c, s = np.cos(a), np.sin(a)
     p = (v - [29.4473, 36.404, -10.5]) @ np.array([[-c,0,-s],[s,0,-c],[0,-1,0]])
+    # Check both edges of the flange seat and reject the old square tab.
+    for point in [[-3.5, -27.5, -11], [-9, -27.5, -11.25]]:
+        assert np.min(np.linalg.norm(p - point, axis=1)) < .1
+    assert np.min(np.linalg.norm(p - [-13.7, -29.5, -11], axis=1)) > .5
     for z in [-8.25, -2.75]:
         assert (np.linalg.norm(p - [-15.7,-22.5,z], axis=1) < 2).sum() > 10
 

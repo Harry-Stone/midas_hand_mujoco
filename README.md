@@ -39,9 +39,10 @@ Use separate namespaces when loading two hands. With S = diag(-1, 1, 1),
 translations use S, revolute axes use −S, and rotations and inertia tensors
 use S R S and S I S. The fixed-base horns-out visuals come from
 [the matching CAD](https://github.com/Harry-Stone/midas_hand_cad/tree/horns-out-fixed-thumb).
-They include the real actuator orientations, thumb mounting tab, screws
+They include the real actuator orientations, separate thumb clamp, screws
 and wrist hardware. The display meshes are decimated in each link frame.
 Masses, reflected inertias and simple contact shapes remain estimates.
+Motor 3 retains the wrist-facing horn and the left encoder sign of −1.
 The nominal mirrored thumb flexion axes differ from the STEP shaft lines
 by 0.13 mm. The CAD motion check accounts for that difference.
 
